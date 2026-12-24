@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPL, CPMK, dan Sub-CPMK</title>
+<meta name="claude:search" content="Penjelasan interaktif hubungan CPL, CPMK, dan Sub-CPMK (UPM GKM FEBI UINSI) berupa bagan pohon bergaya gambar tangan. Pengguna membaca tiap bab, mengetuk kotak untuk melihat keterkaitannya, dan menggeser nilai untuk menghitung capaian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Patrick+Hand&display=swap">
+<style>
+:root{--k:#2B272C;--bg:#FAF8F5}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--k);font:17px/1.3 "Patrick Hand",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #6c7bf0;outline-offset:2px}
+h1,h2,h3,h4{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;letter-spacing:.5px;margin:0;line-height:1.15}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="app">
+<style>
+#app{height:100vh;height:100dvh;max-width:1150px;margin:auto;padding:10px 12px 12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1.15fr) minmax(0,1fr) auto;grid-template-areas:"top" "tabs" "stage" "card" "ctl"}
+header{grid-area:top;text-align:center}
+h1{font-size:clamp(20px,6vw,40px);color:#E8707A;-webkit-text-stroke:1px var(--k);text-shadow:2px 2px 0 var(--k);white-space:nowrap}
+.org{display:inline-block;margin-top:4px;padding:1px 12px;background:#fbe3a1;border:2px solid var(--k);border-radius:12px 9px 13px 8px;font:400 13px "Luckiest Guy",Impact,sans-serif;letter-spacing:1px}
+#tabs{grid-area:tabs;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 3px 4px 1px}
+#tabs button{white-space:nowrap;border:2px solid var(--k);border-radius:12px 9px 13px 8px;background:#fff;padding:4px 11px}
+#tabs [aria-current=page]{background:#fbe3a1;box-shadow:2px 2px 0 var(--k)}
+.stage{grid-area:stage;min-height:0;display:flex;flex-direction:column;background:#fff;border:2.5px solid var(--k);border-radius:18px 12px 20px 11px;box-shadow:4px 4px 0 #f6d3d6;overflow:hidden}
+#map{flex:1;min-height:0;width:100%}
+#map text{fill:var(--k);text-anchor:middle;font-family:inherit;pointer-events:none}
+.node{cursor:pointer;transition:transform .8s cubic-bezier(.65,0,.25,1),opacity .5s}
+.node rect{stroke:var(--k);stroke-width:2.2;transition:width .8s,height .8s,x .8s,y .8s,stroke-width .2s}
+.node.sel rect{stroke-width:4.5}
+.edge{fill:none;stroke:var(--k);stroke-width:2;stroke-linecap:round;transition:opacity .4s,d .8s cubic-bezier(.65,0,.25,1)}
+.edge.hot{stroke:#E8707A;stroke-width:3.5;stroke-dasharray:7 6;animation:flow .8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-13}}
+#sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;padding:4px 10px 6px;border-top:2px dashed var(--k);font-size:14px}
+#sliders input{width:100%;accent-color:#E8707A;margin:0}
+.card{grid-area:card;min-height:0;overflow:auto;background:#D5EAF0;border:2.5px solid var(--k);border-radius:18px 12px 20px 11px;box-shadow:4px 4px 0 #aecfdb;padding:10px 14px}
+.card h2{font-size:19px;margin-bottom:4px}
+.card p{margin:4px 0}
+.card h4{font-size:14px;color:#b8404c;margin:10px 0 2px}
+.card ul{margin:2px 0;padding-left:20px}
+.box{background:#FFF3E6;border:2px solid var(--k);border-radius:12px 9px 13px 8px;padding:7px 10px;margin:7px 0}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;margin:6px 0}
+td,th{border:1.5px solid var(--k);padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#fbe3a1;font-weight:400}
+.ctl{grid-area:ctl;display:flex;gap:8px}
+.ctl button{height:44px;border:2.5px solid var(--k);border-radius:16px 10px 16px 10px;background:#fff;box-shadow:3px 3px 0 var(--k);padding:0 18px}
+.ctl #next{flex:1;background:#E8707A;color:#fff;font-family:"Luckiest Guy",Impact,sans-serif;text-shadow:2px 2px 0 var(--k)}
+.ctl button:disabled{opacity:.35}
+.ctl #next{white-space:nowrap;padding:0 8px;min-width:0}
+.ctl #read{white-space:nowrap;padding:0 12px;background:#fbe3a1}
+#app.full .stage{display:none}
+#app.full .card{grid-row:3/5}
+@media(max-width:859px){#app.calc:not(.full){grid-template-rows:auto auto minmax(0,2.3fr) minmax(0,1fr) auto}}
+@media(min-width:860px){#app.full .card{grid-column:1/-1;grid-row:3}}
+@media(min-width:860px){#app{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top top" "tabs tabs" "stage card" "stage ctl";column-gap:16px}#tabs{justify-content:center}.card{font-size:19px;padding:16px 20px}.card h2{font-size:26px}}
+@media(max-height:640px) and (max-width:859px){.org{font-size:11px}body{font-size:15px}#app{gap:6px}#sliders{font-size:12px}}
+</style>
+<header><h1>CPL · CPMK · Sub-CPMK</h1><div class="org">UPM GKM FEBI UINSI</div></header>
+<nav id="tabs" aria-label="Bab"></nav>
+<div class="stage">
+<svg id="map" viewBox="0 0 400 390" aria-label="Bagan hubungan capaian pembelajaran"><g id="edges"></g><g id="nodes"></g></svg>
+<div id="sliders" hidden></div>
+</div>
+<article class="card" id="card" aria-live="polite"></article>
+<div class="ctl"><button id="prev" aria-label="Bab sebelumnya">‹</button><button id="read" aria-pressed="false">Baca penuh</button><button id="next"></button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+/* ---------- data contoh ---------- */
+const D={
+PL:['Profil Lulusan','Analis ekonomi dan keuangan syariah yang berintegritas.',null,'#F7D46B'],
+L1:['CPL 1','Mampu menganalisis transaksi ekonomi dan keuangan berdasarkan prinsip syariah secara kritis.','PL','#8CC4E8'],
+L2:['CPL 2','Mampu mengomunikasikan rekomendasi secara jelas, amanah, dan bertanggung jawab.','PL','#8CC4E8'],
+M1:['CPMK 1','Menjelaskan konsep muamalah serta rukun dan syarat akad (C2).','L1','#8FD6B4'],
+M2:['CPMK 2','Menganalisis kesesuaian suatu transaksi dengan ketentuan akad (C4).','L1','#8FD6B4'],
+M3:['CPMK 3','Menyajikan rekomendasi atas kasus muamalah secara etis (P3, A3).','L2','#8FD6B4'],
+S1:['Sub 1.1','Membedakan muamalah yang halal dari riba, gharar, dan maisir.','M1','#C3B1EC'],
+S2:['Sub 1.2','Menguraikan rukun dan syarat sah akad.','M1','#C3B1EC'],
+S3:['Sub 2.1','Menganalisis transaksi berakad jual beli (murabahah, salam, istishna).','M2','#C3B1EC'],
+S4:['Sub 2.2','Menganalisis transaksi berakad bagi hasil (mudharabah, musyarakah).','M2','#C3B1EC'],
+S5:['Sub 3.1','Menyusun rekomendasi tertulis atas sebuah kasus.','M3','#C3B1EC'],
+S6:['Sub 3.2','Mempresentasikan dan mempertahankan rekomendasi dengan santun.','M3','#C3B1EC']};
+const SUB=['S1','S2','S3','S4','S5','S6'],AS=['Kuis','UTS','Kasus','UAS','Laporan','Presentasi'],W=[10,15,20,25,15,15],score=[80,70,75,65,85,90];
+const ch=id=>Object.keys(D).filter(k=>D[k][2]===id);
+const up=id=>id?[id,...up(D[id][2])]:[], down=id=>[id,...ch(id).flatMap(down)];
+const leaves=id=>down(id).filter(k=>SUB.includes(k)).map(k=>SUB.indexOf(k));
+const val=id=>{const l=leaves(id);return l.reduce((a,i)=>a+score[i]*W[i],0)/l.reduce((a,i)=>a+W[i],0)};
+const weight=id=>leaves(id).reduce((a,i)=>a+W[i],0);
+const fmt=n=>(Math.round(n*10)/10).toString().replace('.',',');
+
+/* ---------- posisi node: [x tengah, y tengah, lebar, tinggi] ---------- */
+const TREE={PL:[200,30,170,38],L1:[135,115,120,46],L2:[334,115,110,46],M1:[69,210,100,46],M2:[201,210,100,46],M3:[334,210,100,46]};
+SUB.forEach((k,i)=>TREE[k]=[36+i*65.6,310,58,44]);
+const STACK={PL:[200,45,140,46],L1:[200,135,210,50],M1:[200,230,280,50],S1:[200,325,350,50]};
+const focus=(main,list)=>{const p={[main]:[200,165,230,96]};list.forEach((k,i)=>{const n=list.length,w=n>3?58:110;p[k]=[n>3?36+i*65.6:(n===2?120+i*160:69+i*132),310,w,56]});return p};
+
+const table=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,h=t=>`<h4>${t}</h4>`,box=t=>`<div class="box">${t}</div>`;
+
+const CH=[
+{t:'Gambaran',pos:STACK,label:{M1:'CPMK',S1:'Sub-CPMK',L1:'CPL'},sub:{PL:'sosok lulusan',L1:'lulusan program studi',M1:'setelah satu mata kuliah',S1:'tiap tahap pertemuan'},hot:['PL','L1','M1','S1'],
+html:()=>'<h2>Tiga tingkat capaian</h2><p>Ketiganya menjawab satu pertanyaan yang sama, "mahasiswa mampu apa?", pada jarak pandang yang berbeda.</p>'+
+table(['','Cakupan','Disusun oleh'],[['CPL','Seluruh masa studi','Program studi'],['CPMK','Satu mata kuliah, satu semester','Dosen atau tim dosen'],['Sub-CPMK','Satu atau beberapa pertemuan','Dosen atau tim dosen']])+
+box('<b>Perumpamaan:</b> CPL adalah kota tujuan, CPMK kota persinggahan, Sub-CPMK langkah perjalanan.')+h('Dua arah')+list(['<b>Merancang</b> dari atas ke bawah: Profil → CPL → CPMK → Sub-CPMK.','<b>Mengukur</b> dari bawah ke atas: nilai asesmen → Sub-CPMK → CPMK → CPL.'])},
+
+{t:'CPL',pos:focus('L1',['M1','M2']),extra:{PL:[200,40,170,42]},hot:['L1'],
+html:()=>'<h2>CPL: Capaian Pembelajaran Lulusan</h2><p>Kemampuan yang harus dimiliki mahasiswa pada akhir program studi. Menurut Permendiktisaintek 39/2025 (Pasal 6), standar kompetensi lulusan dirumuskan sebagai CPL.</p>'+
+h('Yang perlu dicakup (Pasal 7)')+list(['Penguasaan ilmu dan keterampilan khas bidangnya','Kecakapan umum','Bekal untuk bekerja, studi lanjut, atau sertifikasi profesi','Kemampuan berpikir mandiri dan kritis'])+
+h('Penyusunan dan kelulusan')+list(['Disusun unit pengelola program studi bersama pemangku kepentingan atau dunia kerja (Pasal 8).','Diinformasikan kepada mahasiswa dan dijabarkan ke mata kuliah (Pasal 8).','Lulusan diploma dan sarjana harus mencapai CPL (Pasal 30).'])+
+h('Contoh')+box(D.L1[1])+box('<b>Ciri rumusan baik:</b> bisa diamati, bisa diukur, selaras dengan profil lulusan, dan tidak terlalu banyak jumlahnya.')},
+
+{t:'CPMK',pos:focus('M2',['S3','S4']),extra:{L1:[200,40,130,46]},hot:['M2'],
+html:()=>'<h2>CPMK: Capaian Pembelajaran Mata Kuliah</h2><p>Kemampuan yang dicapai setelah menyelesaikan satu mata kuliah. Setiap mata kuliah memiliki CPMK yang berkontribusi pada CPL (Pasal 8).</p>'+
+h('Cara menyusun')+list(['Lihat CPL yang dibebankan pada mata kuliah.','Persempit sesuai bahan kajian mata kuliah.','Gunakan kata kerja operasional dan tingkat yang sesuai.','Umumnya 3–5 CPMK per mata kuliah (praktik yang lazim, bukan ketentuan).'])+
+h('Contoh Fiqih Muamalah')+table(['Kode','Rumusan','Ke'],['M1','M2','M3'].map(k=>[D[k][0],D[k][1],D[D[k][2]][0]]))},
+
+{t:'Sub-CPMK',pos:{...focus('S3',[]),M2:[200,40,130,46]},extra:{},hot:['S3'],
+html:()=>'<h2>Sub-CPMK: tahapan kecil</h2><p>Kemampuan akhir pada tiap tahap belajar. Jika semua Sub-CPMK tercapai, CPMK-nya tercapai. Inilah dasar rencana mingguan dalam RPS.</p>'+
+box('Istilah Sub-CPMK tidak disebut dalam Pasal 6–10 dan 30 Permendiktisaintek 39/2025. Istilah ini lazim dipakai dalam panduan kurikulum dan RPS.')+
+h('Setiap Sub-CPMK dilengkapi')+table(['Unsur','Contoh Sub 2.1'],[['Indikator','Tepat mengenali jenis akad dan syarat yang dilanggar'],['Materi','Murabahah, salam, istishna'],['Metode','Case Method'],['Waktu','Pertemuan 9–11'],['Asesmen','Analisis kasus, bobot 20%']])+
+h('Kata kerja operasional (Bloom)')+table(['Tingkat','Contoh'],[['C1 Mengingat','menyebutkan, mengenali'],['C2 Memahami','menjelaskan, membedakan'],['C3 Menerapkan','menghitung, menggunakan'],['C4 Menganalisis','menguraikan, menelaah'],['C5 Mengevaluasi','menilai, mengkritik'],['C6 Mencipta','merancang, menyusun']])+'<p>Hindari "memahami" atau "mengetahui" saja, karena sulit diukur.</p>'},
+
+{t:'Hubungan',pos:TREE,hot:[],
+html:()=>'<h2>Pohon keterkaitan</h2><p><b>Ketuk sebuah kotak</b> untuk menyorot jalurnya ke atas dan ke bawah.</p>'+
+(sel?box(`<b>${D[sel][0]}</b>: ${D[sel][1]}<br>Jalur: ${up(sel).reverse().map(k=>D[k][0]).join(' → ')}`):'')+
+h('Aturan keterkaitan')+list(['Satu CPL didukung beberapa CPMK, bisa dari banyak mata kuliah.','Satu CPMK dipecah menjadi beberapa Sub-CPMK.','Di contoh ini tiap anak punya satu induk agar mudah dihitung. Dalam praktik, satu CPMK bisa mendukung lebih dari satu CPL dengan bobot yang dibagi.','Tidak boleh ada kotak yatim: CPMK tanpa CPL, atau CPL tanpa CPMK.'])+
+h('Matriks')+table(['CPMK','CPL 1','CPL 2'],['M1','M2','M3'].map(k=>[D[k][0],D[k][2]==='L1'?'✓':'',D[k][2]==='L2'?'✓':'']))},
+
+{t:'Asesmen',pos:Object.fromEntries(Object.entries(TREE).map(([k,v])=>[k,[v[0],v[1]-6,v[2],v[3]]])),assess:true,hot:SUB,
+html:()=>'<h2>Setiap Sub-CPMK diukur</h2><p>Pilih asesmen yang cocok dengan kata kerjanya, lalu beri bobot. Total bobot satu mata kuliah 100%.</p>'+
+table(['Sub-CPMK','Asesmen','Bobot','CPMK'],SUB.map((k,i)=>[D[k][0],AS[i],W[i]+'%',D[D[k][2]][0]]))+
+box(`Bobot naik mengikuti pohon: CPMK 1 = ${weight('M1')}%, CPMK 2 = ${weight('M2')}%, CPMK 3 = ${weight('M3')}%.<br>CPL 1 = ${weight('L1')}%, CPL 2 = ${weight('L2')}%.`)+
+h('Selaras')+list(['"Menjelaskan" cocok dengan kuis atau tes tulis.','"Menganalisis" cocok dengan studi kasus.','"Menyajikan" cocok dengan unjuk kerja memakai rubrik.'])},
+
+{t:'Hitung',pos:TREE,calc:true,hot:[],
+html:()=>'<h2>Hitung capaian</h2><p><b>Geser nilai</b> di bawah bagan. Angka CPMK dan CPL berubah langsung. Merah berarti di bawah target contoh 70.</p>'+
+box('Capaian = jumlah (nilai × bobot) ÷ jumlah bobot')+
+table(['Capaian','Hitungan','Hasil'],['M1','M2','M3','L1','L2'].map(k=>[D[k][0],`(${leaves(k).map(i=>score[i]+'×'+W[i]).join(' + ')}) ÷ ${weight(k)}`,`<b>${fmt(val(k))}</b> ${val(k)>=70?'✓':'perlu tindak lanjut'}`]))+
+`<p>Nilai akhir mata kuliah: <b>${fmt(SUB.reduce((a,k,i)=>a+score[i]*W[i],0)/100)}</b>. Nilai akhir bisa baik walau ada satu CPMK yang belum tercapai.</p>`+
+'<p>Capaian CPL di tingkat prodi digabung dari semua mata kuliah pendukung. Target 70 dan cara pembobotan ditetapkan masing-masing prodi.</p>'},
+
+{t:'Perbaikan',pos:{L1:[200,55,150,52],M2:[325,190,130,52],S4:[200,325,150,52],PL:[75,190,130,52]},label:{L1:'1. Rancang',M2:'2. Ajarkan',S4:'3. Ukur',PL:'4. Perbaiki'},sub:{L1:'CPL · CPMK · Sub',M2:'metode aktif',S4:'asesmen & rubrik',PL:'tindak lanjut'},cycle:['L1','M2','S4','PL','L1'],hot:[],
+html:()=>'<h2>Siklus perbaikan mutu</h2><p>Hasil pengukuran dipakai untuk memperbaiki, sejalan dengan siklus penjaminan mutu internal PPEPP: penetapan, pelaksanaan, evaluasi, pengendalian, peningkatan.</p>'+
+h('Contoh tindak lanjut')+list(['CPMK 2 rendah, terutama pada akad bagi hasil.','Semester depan: tambah studi kasus dan latihan hitung nisbah.','Ukur lagi, lalu bandingkan.'])+
+h('Daftar periksa RPS')+list(['Setiap CPMK menunjuk CPL yang dibebankan.','Setiap Sub-CPMK menunjuk satu CPMK.','Kata kerja bisa diukur.','Setiap Sub-CPMK punya asesmen dan rubrik.','Total bobot 100%.'])+
+'<p>Contoh mata kuliah, rumusan, bobot, dan nilai di aplikasi ini hanya ilustrasi.</p>'}
+];
+
+/* ---------- gambar ---------- */
+const ids=Object.keys(D),nodes={},edges={};let cur=0,sel=null;
+ids.forEach(k=>{if(!D[k][2])return;edges[k]=el('path',{class:'edge'},$('edges'))});
+const loop=[0,1,2,3].map(()=>el('path',{class:'edge hot'},$('edges')));
+ids.forEach(k=>{const g=el('g',{class:'node',tabindex:0,role:'button','aria-label':D[k][0]+': '+D[k][1]},$('nodes'));
+const r=el('rect',{rx:12},g),a=el('text',{},g),b=el('text',{},g);nodes[k]={g,r,a,b};
+g.onclick=()=>pick(k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}}});
+function pick(k){sel=sel===k?null:k;if(cur!==4&&cur!==6){cur=4;sel=k}render();$('card').scrollTop=0}
+
+function render(){const c=CH[cur],pos={...c.pos,...c.extra};
+const chain=sel&&cur===4?[...up(sel),...down(sel)]:null;
+ids.forEach(k=>{const n=nodes[k],p=pos[k],prev=n.p||[200,200,0,0],q=p||prev;n.p=q;
+const[x,y,w,hh]=q;n.g.style.transform=`translate(${x}px,${y}px)`;
+let o=p?1:0;if(chain&&p&&!chain.includes(k))o=.25;n.g.style.opacity=o;n.g.style.pointerEvents=p?'auto':'none';n.g.setAttribute('tabindex',p?0:-1);
+Object.entries({x:-w/2,y:-hh/2,width:w,height:hh}).forEach(([a,v])=>n.r.setAttribute(a,v));
+const bad=c.calc&&k!=='PL'&&val(k)<70;n.r.setAttribute('fill',bad?'#F5A3A9':D[k][3]);n.g.classList.toggle('sel',sel===k&&cur===4);
+let t=(c.label&&c.label[k])||D[k][0],s=(c.sub&&c.sub[k])||'';
+if(c.calc&&k!=='PL')s=fmt(val(k));
+if(c.assess){if(SUB.includes(k))s=W[SUB.indexOf(k)]+'%';else if(k!=='PL')s=weight(k)+'%'}
+const big=w>200&&hh>90;
+if(big){s=''}
+n.a.textContent=t;n.b.textContent=s;
+const fs=big?28:w<70?13:18;n.a.setAttribute('font-size',fs);n.a.setAttribute('y',s?-2:fs*.35);n.b.setAttribute('font-size',w<70?14:15);n.b.setAttribute('y',16)});
+for(const k in edges){const e=edges[k],par=D[k][2],a=pos[par],b=pos[k],show=a&&b&&!c.cycle;
+e.style.opacity=show?(chain&&!(chain.includes(k)&&chain.includes(par))?.15:1):0;
+if(show){const top=a[1]<b[1]?a:b,bot=top===a?b:a,y1=top[1]+top[3]/2,y2=bot[1]-bot[3]/2,m=(y1+y2)/2,d=`M ${top[0]} ${y1} C ${top[0]} ${m} ${bot[0]} ${m} ${bot[0]} ${y2}`;e.setAttribute('d',d);e.style.d=`path("${d}")`}
+e.classList.toggle('hot',!!(show&&((chain&&chain.includes(k)&&chain.includes(par))||(c.assess||c.calc))))}
+const CY=['M 278 60 Q 325 80 325 160','M 325 218 Q 325 310 278 325','M 122 325 Q 75 310 75 218','M 75 162 Q 75 80 122 60'];
+loop.forEach((l,i)=>{l.setAttribute('d',CY[i]);l.style.d=`path("${CY[i]}")`;l.style.opacity=c.cycle?1:0});
+// label asesmen di bawah pohon
+AS.forEach((n,i)=>{tags[i].textContent=c.assess||c.calc?n:'';tags[i].setAttribute('y',c.assess?346:355)});
+$('card').innerHTML=c.html();
+$('sliders').hidden=!c.calc;$('app').classList.toggle('calc',!!c.calc);
+[...$('tabs').children].forEach((b,i)=>i===cur?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+$('prev').disabled=!cur;$('next').textContent=cur===CH.length-1?'Ulangi':'Lanjut: '+CH[cur+1].t}
+const tags=AS.map((_,i)=>el('text',{x:36+i*65.6,'font-size':i===5?12.5:14},$('nodes')));
+function go(i){cur=i;sel=null;render();$('card').scrollTop=0;$('tabs').children[i].scrollIntoView({inline:'center',block:'nearest'})}
+CH.forEach((c,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+c.t;b.onclick=()=>go(i);$('tabs').appendChild(b)});
+SUB.forEach((k,i)=>{const l=document.createElement('label');l.innerHTML=`${AS[i]}: <b>${score[i]}</b><input type="range" min="0" max="100" value="${score[i]}" aria-label="Nilai ${AS[i]}">`;
+l.querySelector('input').oninput=e=>{score[i]=+e.target.value;l.querySelector('b').textContent=score[i];const t=$('card').scrollTop;render();$('card').scrollTop=t};$('sliders').appendChild(l)});
+$('read').onclick=()=>{const f=$('app').classList.toggle('full');$('read').textContent=f?'Lihat bagan':'Baca penuh';$('read').setAttribute('aria-pressed',f)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go((cur+1)%CH.length);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'&&cur<CH.length-1)go(cur+1);if(e.key==='ArrowLeft'&&cur)go(cur-1)});
+render();
+</script></body></html>
